@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./all.min.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --gold:#C9A84C;
+    --gold-light:#F0D080;
+    --dark:#0D0D0D;
+    --dark2:#161616;
+    --dark3:#1E1E1E;
+    --dark4:#2A2A2A;
+    --text:#F5F0E8;
+    --text-muted:#A09880;
+    --accent:#C9A84C;
+  }
+  body{font-family:'Readex Pro',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden}
+
+  nav{
+    position:fixed;top:0;width:100%;z-index:100;
+    padding:1rem 4rem;
+    display:flex;align-items:center;justify-content:space-between;
+    background:rgba(13,13,13,0.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(201,168,76,0.15);
+  }
+  .logo{font-family:'Readex Pro',sans-serif;font-size:1.6rem;font-weight:700;letter-spacing:4px;color:var(--gold)}
+  .logo span{color:var(--text);font-weight:300}
+  nav ul{list-style:none;display:flex;gap:2.5rem}
+  nav ul li a{text-decoration:none;color:var(--text-muted);font-size:.9rem;font-weight:500;transition:color .3s;letter-spacing:1px}
+  nav ul li a:hover{color:var(--gold)}
+  .nav-cart{
+    display:flex;align-items:center;gap:.6rem;
+    background:transparent;border:1px solid var(--gold);
+    color:var(--gold);padding:.5rem 1.2rem;border-radius:30px;
+    cursor:pointer;font-family:'Readex Pro',sans-serif;font-size:.85rem;
+    transition:all .3s;
+  }
+  .nav-cart:hover{background:var(--gold);color:var(--dark)}
+
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding:0 4rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,#0D0D0D 0%,#161205 50%,#0D0D0D 100%);
+  }
+  .hero-orb{
+    position:absolute;
+    width:600px;height:600px;
+    right:-100px;top:50%;transform:translateY(-50%);
+    background:radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    border-radius:50%;
+  }
+  .hero-grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);
+    background-size:60px 60px;
+  }
+  .hero-content{position:relative;z-index:1;max-width:600px}
+  .hero-tag{
+    display:inline-block;
+    border:1px solid rgba(201,168,76,0.4);
+    color:var(--gold);padding:.4rem 1.2rem;border-radius:30px;
+    font-size:.8rem;letter-spacing:2px;margin-bottom:1.5rem;
+    animation:fadeUp .8s ease both;
+  }
+  .hero-title{
+    font-family:'Noto Naskh Arabic',serif;
+    font-size:4.2rem;font-weight:700;
+    line-height:1.15;margin-bottom:1.2rem;
+    animation:fadeUp .8s ease .2s both;
+  }
+  .hero-title .gold{color:var(--gold)}
+  .hero-sub{
+    color:var(--text-muted);font-size:1.1rem;line-height:1.8;
+    margin-bottom:2.5rem;font-weight:400;
+    animation:fadeUp .8s ease .4s both;
+  }
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s ease .6s both}
+  .btn-primary{
+    background:var(--gold);color:var(--dark);
+    padding:.85rem 2.2rem;border-radius:30px;
+    font-family:'Readex Pro',sans-serif;font-size:1rem;font-weight:700;
+    border:none;cursor:pointer;transition:all .3s;letter-spacing:.5px;
+  }
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+  .btn-secondary{
+    background:transparent;color:var(--text);
+    padding:.85rem 2.2rem;border-radius:30px;
+    font-family:'Readex Pro',sans-serif;font-size:1rem;font-weight:600;
+    border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:all .3s;
+  }
+  .btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
+  .hero-stats{
+    display:flex;gap:3rem;margin-top:3.5rem;
+    animation:fadeUp .8s ease .8s both;
+    border-top:1px solid rgba(201,168,76,0.15);padding-top:2rem;
+  }
+  .stat-num{font-size:2rem;font-weight:700;color:var(--gold)}
+  .stat-label{font-size:.8rem;color:var(--text-muted);letter-spacing:1px}
+
+  section{padding:6rem 4rem}
+
+  .section-tag{
+    display:inline-block;color:var(--gold);
+    font-size:.8rem;letter-spacing:3px;
+    margin-bottom:.8rem;font-weight:600;
+  }
+  .section-title{
+    font-family:'Noto Naskh Arabic',serif;
+    font-size:2.6rem;font-weight:700;margin-bottom:.8rem;
+  }
+  .section-sub{color:var(--text-muted);font-size:1rem;line-height:1.7;max-width:500px}
+
+  .categories{background:var(--dark2)}
+  .cat-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem}
+  .cat-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1.2rem;
+  }
+  .cat-card{
+    position:relative;overflow:hidden;border-radius:16px;
+    height:220px;cursor:pointer;
+    border:1px solid rgba(201,168,76,0.1);
+    transition:transform .4s,border-color .4s;
+  }
+  .cat-card:hover{transform:translateY(-6px);border-color:rgba(201,168,76,0.4)}
+  .cat-card:first-child{grid-row:span 2;height:100%}
+  .cat-bg{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:4rem;color:rgba(201,168,76,0.25);
+  }
+  .cat-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(13,13,13,0.9) 0%,transparent 60%);
+  }
+  .cat-info{
+    position:absolute;bottom:1.2rem;right:1.2rem;left:1.2rem;
+  }
+  .cat-name{font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+  .cat-count{font-size:.8rem;color:var(--gold);letter-spacing:1px}
+
+  .products{background:var(--dark)}
+  .products-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem}
+  .filter-tabs{display:flex;gap:.6rem}
+  .filter-tab{
+    padding:.45rem 1.2rem;border-radius:20px;
+    font-family:'Readex Pro',sans-serif;font-size:.85rem;
+    border:1px solid rgba(255,255,255,0.1);
+    background:transparent;color:var(--text-muted);cursor:pointer;transition:all .3s;
+  }
+  .filter-tab.active,.filter-tab:hover{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:700}
+  .products-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1.5rem;
+  }
+  .product-card{
+    background:var(--dark3);border-radius:16px;overflow:hidden;
+    border:1px solid rgba(255,255,255,0.05);
+    transition:transform .3s,border-color .3s;
+    position:relative;
+  }
+  .product-card:hover{transform:translateY(-5px);border-color:rgba(201,168,76,0.3)}
+  .product-badge{
+    position:absolute;top:1rem;right:1rem;
+    background:var(--gold);color:var(--dark);
+    font-size:.7rem;font-weight:700;padding:.3rem .7rem;border-radius:20px;letter-spacing:1px;z-index:1;
+  }
+  .product-img{
+    height:200px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:4rem;color:rgba(201,168,76,0.35);
+    background:linear-gradient(135deg,var(--dark4),var(--dark3));
+  }
+  .product-info{padding:1.2rem}
+  .product-cat{font-size:.75rem;color:var(--gold);letter-spacing:1px;margin-bottom:.4rem}
+  .product-name{font-size:.95rem;font-weight:700;margin-bottom:.8rem;line-height:1.4}
+  .product-footer{display:flex;align-items:center;justify-content:space-between}
+  .product-price{font-size:1.2rem;font-weight:700;color:var(--gold)}
+  .product-price span{font-size:.75rem;color:var(--text-muted);margin-right:.3rem;text-decoration:line-through}
+  .add-btn{
+    width:36px;height:36px;border-radius:50%;
+    background:transparent;border:1px solid rgba(201,168,76,0.4);
+    color:var(--gold);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;transition:all .3s;
+  }
+  .add-btn:hover{background:var(--gold);color:var(--dark)}
+  .product-stars{font-size:.75rem;color:var(--gold);margin-bottom:.4rem}
+
+  .offers{background:var(--dark2)}
+  .offers-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .offer-card{
+    border-radius:20px;padding:3rem;position:relative;overflow:hidden;
+    border:1px solid rgba(201,168,76,0.2);
+  }
+  .offer-card.primary{background:linear-gradient(135deg,#1a1400,#0D0D0D)}
+  .offer-card.secondary{background:var(--dark3)}
+  .offer-orb{
+    position:absolute;
+    width:250px;height:250px;
+    left:-60px;top:-60px;
+    background:radial-gradient(circle,rgba(201,168,76,0.15) 0%,transparent 70%);
+    border-radius:50%;
+  }
+  .offer-tag{
+    display:inline-block;background:rgba(201,168,76,0.15);color:var(--gold);
+    padding:.35rem 1rem;border-radius:20px;font-size:.75rem;letter-spacing:2px;
+    margin-bottom:1rem;position:relative;z-index:1;
+  }
+  .offer-title{font-family:'Noto Naskh Arabic',serif;font-size:2rem;font-weight:700;margin-bottom:.8rem;position:relative;z-index:1}
+  .offer-sub{color:var(--text-muted);font-size:.95rem;margin-bottom:1.8rem;position:relative;z-index:1;line-height:1.6}
+  .offer-countdown{display:flex;gap:1rem;margin-bottom:2rem;position:relative;z-index:1}
+  .count-block{text-align:center}
+  .count-num{font-size:2rem;font-weight:700;color:var(--gold);line-height:1}
+  .count-label{font-size:.7rem;color:var(--text-muted);margin-top:.3rem;letter-spacing:1px}
+  .count-sep{font-size:1.5rem;color:var(--gold);align-self:flex-start;padding-top:.1rem}
+
+  .features{background:var(--dark)}
+  .features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+  .feature-card{
+    background:var(--dark3);border-radius:16px;padding:2rem 1.5rem;
+    border:1px solid rgba(255,255,255,0.05);text-align:center;
+    transition:border-color .3s,transform .3s;
+  }
+  .feature-card:hover{border-color:rgba(201,168,76,0.3);transform:translateY(-4px)}
+  .feature-icon{font-size:2rem;margin-bottom:1rem;display:block;color:var(--gold)}
+  .feature-name{font-size:1rem;font-weight:700;margin-bottom:.6rem}
+  .feature-desc{font-size:.85rem;color:var(--text-muted);line-height:1.6}
+
+  .newsletter{background:var(--dark2);text-align:center}
+  .newsletter-inner{max-width:600px;margin:0 auto}
+  .newsletter-title{font-family:'Noto Naskh Arabic',serif;font-size:2.4rem;font-weight:700;margin-bottom:1rem}
+  .newsletter-sub{color:var(--text-muted);font-size:1rem;margin-bottom:2rem;line-height:1.7}
+  .newsletter-form{display:flex;gap:1rem;max-width:480px;margin:0 auto}
+  .newsletter-input{
+    flex:1;padding:.85rem 1.4rem;border-radius:30px;
+    background:var(--dark4);border:1px solid rgba(201,168,76,0.2);
+    color:var(--text);font-family:'Readex Pro',sans-serif;font-size:.95rem;outline:none;
+  }
+  .newsletter-input::placeholder{color:var(--text-muted)}
+  .newsletter-input:focus{border-color:var(--gold)}
+
+  footer{
+    background:var(--dark);
+    border-top:1px solid rgba(201,168,76,0.1);
+    padding:4rem 4rem 2rem;
+  }
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+  .footer-brand .logo{font-size:1.4rem;display:block;margin-bottom:1rem}
+  .footer-brand p{color:var(--text-muted);font-size:.9rem;line-height:1.7}
+  .footer-col h4{font-size:.85rem;letter-spacing:2px;color:var(--gold);margin-bottom:1.2rem;font-weight:600}
+  .footer-col ul{list-style:none}
+  .footer-col ul li{margin-bottom:.8rem}
+  .footer-col ul li a{color:var(--text-muted);text-decoration:none;font-size:.9rem;transition:color .3s}
+  .footer-col ul li a:hover{color:var(--gold)}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.05);
+    padding-top:2rem;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .footer-bottom p{color:var(--text-muted);font-size:.85rem}
+  .social-links{display:flex;gap:.8rem}
+  .social-link{
+    width:36px;height:36px;border-radius:50%;
+    border:1px solid rgba(201,168,76,0.3);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);font-size:.9rem;text-decoration:none;transition:all .3s;
+  }
+  .social-link:hover{background:var(--gold);color:var(--dark)}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+  @media(max-width:900px){
+    nav{padding:1rem 1.5rem}
+    nav ul{display:none}
+    .hero{padding:6rem 1.5rem 3rem}
+    section{padding:4rem 1.5rem}
+    .hero-title{font-size:2.5rem}
+    .cat-grid,.products-grid,.features-grid{grid-template-columns:1fr 1fr}
+    .cat-card:first-child{grid-row:span 1;height:220px}
+    .offers-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .newsletter-form{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">LUXE <span>STORE</span></div>
+  <ul>
+    <li><a href="#">الرئيسية</a></li>
+    <li><a href="#">المنتجات</a></li>
+    <li><a href="#">العروض</a></li>
+    <li><a href="#">عن المتجر</a></li>
+  </ul>
+  <button class="nav-cart"><i class="fa-solid fa-bag-shopping"></i> السلة (3)</button>
+</nav>
+
+<!-- Hero -->
+<section class="hero" style="padding-top:80px">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ مجموعة صيف 2026</div>
+    <h1 class="hero-title">
+      تسوّق بذوق<br>
+      <span class="gold">يعكس شخصيّتك</span>
+    </h1>
+    <p class="hero-sub">أكثر من 5,000 منتج فاخر بأسعار تنافسية — شحن سريع وضمان استرداد تام.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">استكشف المتجر</button>
+      <button class="btn-secondary">العروض الحصرية</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">+12K</div>
+        <div class="stat-label">عميل سعيد</div>
+      </div>
+      <div>
+        <div class="stat-num">5K+</div>
+        <div class="stat-label">منتج متاح</div>
+      </div>
+      <div>
+        <div class="stat-num">99%</div>
+        <div class="stat-label">رضا العملاء</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories">
+  <div class="cat-header">
+    <div>
+      <div class="section-tag">✦ تصفح حسب الفئة</div>
+      <h2 class="section-title">الأقسام الرئيسية</h2>
+    </div>
+    <button class="btn-secondary" style="padding:.6rem 1.5rem;font-size:.9rem">عرض الكل</button>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-bg"><i class="fa-solid fa-shirt"></i></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <div class="cat-name">الأزياء والملابس</div>
+        <div class="cat-count">1,240 منتج</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg"><i class="fa-solid fa-mobile-screen"></i></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <div class="cat-name">الإلكترونيات</div>
+        <div class="cat-count">870 منتج</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg"><i class="fa-solid fa-couch"></i></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <div class="cat-name">المنزل والديكور</div>
+        <div class="cat-count">530 منتج</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg"><i class="fa-solid fa-spa"></i></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <div class="cat-name">الجمال والعناية</div>
+        <div class="cat-count">420 منتج</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg"><i class="fa-solid fa-shoe-prints"></i></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <div class="cat-name">الأحذية والإكسسوار</div>
+        <div class="cat-count">690 منتج</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products">
+  <div class="products-header">
+    <div>
+      <div class="section-tag">✦ الأكثر مبيعاً</div>
+      <h2 class="section-title">منتجات مميزة</h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active">الكل</button>
+      <button class="filter-tab">جديد</button>
+      <button class="filter-tab">الأكثر طلباً</button>
+      <button class="filter-tab">خصومات</button>
+    </div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-badge">جديد</div>
+      <div class="product-img"><i class="fa-solid fa-headphones"></i></div>
+      <div class="product-info">
+        <div class="product-cat">إلكترونيات</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-name">سماعات لاسلكية بتقنية نويز كانسلينج</div>
+        <div class="product-footer">
+          <div class="product-price"><span>899 ج</span>649 ج</div>
+          <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-badge">-30%</div>
+      <div class="product-img"><i class="fa-solid fa-bag-shopping"></i></div>
+      <div class="product-info">
+        <div class="product-cat">إكسسوار</div>
+        <div class="product-stars">★★★★☆</div>
+        <div class="product-name">حقيبة يد جلدية فاخرة هاند باج</div>
+        <div class="product-footer">
+          <div class="product-price"><span>1200 ج</span>840 ج</div>
+          <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><i class="fa-solid fa-clock"></i></div>
+      <div class="product-info">
+        <div class="product-cat">إكسسوار</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-name">ساعة ذكية متعددة المهام</div>
+        <div class="product-footer">
+          <div class="product-price">1,299 ج</div>
+          <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-badge">مميز</div>
+      <div class="product-img"><i class="fa-solid fa-glasses"></i></div>
+      <div class="product-info">
+        <div class="product-cat">أزياء</div>
+        <div class="product-stars">★★★★☆</div>
+        <div class="product-name">نظارات شمسية بإطار كلاسيك</div>
+        <div class="product-footer">
+          <div class="product-price"><span>380 ج</span>260 ج</div>
+          <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Offers -->
+<section class="offers">
+  <div class="offers-grid">
+    <div class="offer-card primary">
+      <div class="offer-orb"></div>
+      <div class="offer-tag">✦ عرض محدود</div>
+      <h3 class="offer-title">خصم 50% على<br>كل الإلكترونيات</h3>
+      <p class="offer-sub">لا تفوّت الفرصة! أفضل الأسعار على أحدث الأجهزة لفترة محدودة.</p>
+      <div class="offer-countdown">
+        <div class="count-block"><div class="count-num" id="h">08</div><div class="count-label">ساعة</div></div>
+        <div class="count-sep">:</div>
+        <div class="count-block"><div class="count-num" id="m">34</div><div class="count-label">دقيقة</div></div>
+        <div class="count-sep">:</div>
+        <div class="count-block"><div class="count-num" id="s">59</div><div class="count-label">ثانية</div></div>
+      </div>
+      <button class="btn-primary">تسوّق الآن</button>
+    </div>
+    <div class="offer-card secondary">
+      <div class="offer-tag">✦ عضوية بريميوم</div>
+      <h3 class="offer-title">انضم لعائلة<br>Luxe Members</h3>
+      <p class="offer-sub">احصل على خصومات حصرية، شحن مجاني غير محدود، ووصول مبكر لأحدث المنتجات.</p>
+      <ul style="list-style:none;margin-bottom:2rem;display:flex;flex-direction:column;gap:.7rem">
+        <li style="color:var(--text-muted);font-size:.9rem">✓ <span style="color:var(--text)">شحن مجاني على كل الطلبات</span></li>
+        <li style="color:var(--text-muted);font-size:.9rem">✓ <span style="color:var(--text)">خصم 15% إضافي دائماً</span></li>
+        <li style="color:var(--text-muted);font-size:.9rem">✓ <span style="color:var(--text)">دعم أولوية 24/7</span></li>
+        <li style="color:var(--text-muted);font-size:.9rem">✓ <span style="color:var(--text)">نقاط مكافآت مضاعفة</span></li>
+      </ul>
+      <button class="btn-primary">ابدأ مجاناً</button>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <div style="text-align:center;margin-bottom:1rem">
+    <div class="section-tag">✦ لماذا تختارنا</div>
+    <h2 class="section-title">تجربة تسوق لا مثيل لها</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon"><i class="fa-solid fa-truck-fast"></i></span>
+      <div class="feature-name">شحن سريع</div>
+      <p class="feature-desc">توصيل خلال 24-48 ساعة لجميع أنحاء مصر</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon"><i class="fa-solid fa-shield-halved"></i></span>
+      <div class="feature-name">دفع آمن</div>
+      <p class="feature-desc">تشفير كامل لبياناتك ووسائل دفع متعددة</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon"><i class="fa-solid fa-rotate-left"></i></span>
+      <div class="feature-name">إرجاع مجاني</div>
+      <p class="feature-desc">استرداد كامل خلال 14 يوم بدون شروط</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon"><i class="fa-solid fa-headset"></i></span>
+      <div class="feature-name">دعم 24/7</div>
+      <p class="feature-desc">فريق متاح طوال اليوم للرد على استفساراتك</p>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <div class="section-tag">✦ ابقَ على اطلاع</div>
+    <h2 class="newsletter-title">اشترك في نشرتنا البريدية</h2>
+    <p class="newsletter-sub">كن أول من يعرف عن العروض الحصرية والمنتجات الجديدة.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="بريدك الإلكتروني...">
+      <button class="btn-primary" style="white-space:nowrap">اشترك الآن</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">LUXE <span>STORE</span></span>
+      <p>وجهتك الأولى للتسوق الذكي — جودة فاخرة بأسعار معقولة، مع تجربة مستخدم لا تُنسى.</p>
+    </div>
+    <div class="footer-col">
+      <h4>تسوق</h4>
+      <ul>
+        <li><a href="#">المنتجات الجديدة</a></li>
+        <li><a href="#">العروض</a></li>
+        <li><a href="#">الأكثر مبيعاً</a></li>
+        <li><a href="#">الفئات</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>الدعم</h4>
+      <ul>
+        <li><a href="#">مركز المساعدة</a></li>
+        <li><a href="#">تتبع الطلب</a></li>
+        <li><a href="#">سياسة الإرجاع</a></li>
+        <li><a href="#">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>الشركة</h4>
+      <ul>
+        <li><a href="#">من نحن</a></li>
+        <li><a href="#">المدونة</a></li>
+        <li><a href="#">الشراكات</a></li>
+        <li><a href="#">الوظائف</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Luxe Store — جميع الحقوق محفوظة</p>
+    <div class="social-links">
+      <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.filter-tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+
+  let total = 8 * 3600 + 34 * 60 + 59;
+  setInterval(() => {
+    if (total <= 0) return;
+    total--;
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    document.getElementById('h').textContent = String(h).padStart(2, '0');
+    document.getElementById('m').textContent = String(m).padStart(2, '0');
+    document.getElementById('s').textContent = String(s).padStart(2, '0');
+  }, 1000);
+</script>
+
+</body>
+</html>
